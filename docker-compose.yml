@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: coverhub
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d coverhub"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  api:
+    build: .
+    environment:
+      APP_DATABASE_URL: postgres://postgres:postgres@db:5432/coverhub?sslmode=disable
+    ports: ["8080:8080"]
+    depends_on:
+      db: {condition: service_healthy}

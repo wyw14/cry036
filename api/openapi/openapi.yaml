@@ -1,0 +1,8 @@
+openapi: 3.0.3
+info: {title: Cover Governance API, version: 1.0.0}
+paths:
+  /api/v1/covers/publish:
+    post:
+      summary: 发布某分类场景的唯一封面
+      responses: {'200': {description: published}, '409': {description: version conflict}}
+  /healthz: {get: {responses: {'200': {description: healthy}}}}

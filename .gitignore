@@ -1,0 +1,11 @@
+.env
+bin/
+coverage/
+uploads/*
+!uploads/.gitkeep
+web/node_modules/
+web/dist/
+.codex/
+.claude/
+.gocache/
+.gomodcache/

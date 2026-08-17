@@ -1,0 +1,1 @@
+{"name":"cover-governance-web","private":true,"version":"1.0.0","type":"module","scripts":{"build":"vite build","test":"vue-tsc --noEmit"},"dependencies":{"@vitejs/plugin-vue":"latest","pinia":"latest","vite":"latest","vue":"latest"},"devDependencies":{"typescript":"5.9.3","vue-tsc":"3.1.8"}}
