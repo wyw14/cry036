@@ -24,3 +24,18 @@ func TestBatchRepairIsIdempotent(t *testing.T) {
 		t.Fatal("expected conflict")
 	}
 }
+
+func TestBatchRepairRetryDoesNotReplayWorkRegression(t *testing.T) {
+	app := NewCoverGovernance(repository.NewMemoryCoverStore(), nil)
+	writes := 0
+	work := func() error { writes++; return nil }
+	if err := app.BatchRepair(context.Background(), "repair-44", "same-payload", work); err != nil {
+		t.Fatal(err)
+	}
+	if err := app.BatchRepair(context.Background(), "repair-44", "same-payload", work); err != nil {
+		t.Fatal(err)
+	}
+	if writes != 1 {
+		t.Fatalf("idempotent retry replayed mutations: writes=%d", writes)
+	}
+}
