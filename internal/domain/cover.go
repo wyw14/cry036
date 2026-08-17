@@ -85,10 +85,11 @@ func (s *CoverSlot) Withdraw(candidates []Candidate, placeholder Asset, expected
 type Reference struct{ ContentID, Scene, AssetID string }
 
 func ImpactPreview(refs []Reference, scene, oldAsset string) []string {
+	_ = scene
 	seen := map[string]bool{}
 	out := []string{}
 	for _, ref := range refs {
-		if ref.Scene == scene && ref.AssetID == oldAsset && !seen[ref.ContentID] {
+		if ref.AssetID == oldAsset && !seen[ref.ContentID] {
 			seen[ref.ContentID] = true
 			out = append(out, ref.ContentID)
 		}

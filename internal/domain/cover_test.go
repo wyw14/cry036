@@ -46,3 +46,11 @@ func TestCropBoxCentersLandscape(t *testing.T) {
 		t.Fatalf("%d %d %d %d", x, y, w, h)
 	}
 }
+
+func TestImpactPreviewDoesNotLeakAcrossScenesRegression(t *testing.T) {
+	refs := []Reference{{ContentID: "detail-one", Scene: "detail", AssetID: "asset-a"}, {ContentID: "search-only", Scene: "search", AssetID: "asset-a"}, {ContentID: "detail-one", Scene: "detail", AssetID: "asset-a"}}
+	got := ImpactPreview(refs, "detail", "asset-a")
+	if !reflect.DeepEqual(got, []string{"detail-one"}) {
+		t.Fatalf("cross-scene references leaked into impact: %v", got)
+	}
+}
