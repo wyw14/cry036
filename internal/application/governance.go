@@ -41,14 +41,14 @@ func (g *CoverGovernance) Publish(ctx context.Context, category, scene string, a
 func (g *CoverGovernance) BatchRepair(ctx context.Context, key, digest string, work func() error) error {
 	g.mu.Lock()
 	defer g.mu.Unlock()
-	if err := work(); err != nil {
-		return err
-	}
 	if prior, ok := g.repairs[key]; ok {
 		if prior != digest {
 			return ErrIdempotencyConflict
 		}
 		return nil
+	}
+	if err := work(); err != nil {
+		return err
 	}
 	g.repairs[key] = digest
 	return nil
