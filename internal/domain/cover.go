@@ -60,7 +60,7 @@ func (s *CoverSlot) Withdraw(candidates []Candidate, placeholder Asset, expected
 	}
 	eligible := make([]Candidate, 0, len(candidates))
 	for _, c := range candidates {
-		if c.Approved && c.Asset.ID != s.ActiveAssetID && c.Asset.AllowedScenes[s.Scene] {
+		if c.Approved && c.Asset.ID != s.ActiveAssetID && c.Asset.Eligible(s.Scene, now) {
 			eligible = append(eligible, c)
 		}
 	}
