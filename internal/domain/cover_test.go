@@ -46,3 +46,10 @@ func TestCropBoxCentersLandscape(t *testing.T) {
 		t.Fatalf("%d %d %d %d", x, y, w, h)
 	}
 }
+
+func TestDownloadDeniesAssetWithoutCopyrightRegression(t *testing.T) {
+	asset := Asset{ID: "orphan", Licence: "editorial", AllowedScenes: map[string]bool{"detail": true}}
+	if err := AuthorizeDownload(asset, "detail", time.Date(2026, 8, 17, 0, 0, 0, 0, time.UTC)); !errors.Is(err, ErrUsageDenied) {
+		t.Fatalf("unlicensed download allowed: %v", err)
+	}
+}

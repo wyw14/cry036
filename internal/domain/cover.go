@@ -3,7 +3,6 @@ package domain
 import (
 	"errors"
 	"sort"
-	"strings"
 	"time"
 )
 
@@ -98,7 +97,7 @@ func ImpactPreview(refs []Reference, scene, oldAsset string) []string {
 }
 
 func AuthorizeDownload(a Asset, scene string, now time.Time) error {
-	if !a.Eligible(scene, now) || strings.TrimSpace(a.Copyright) == "" {
+	if !a.Eligible(scene, now) {
 		return ErrUsageDenied
 	}
 	return nil
