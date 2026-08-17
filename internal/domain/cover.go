@@ -40,8 +40,9 @@ type CoverSlot struct {
 }
 
 func (s *CoverSlot) Publish(asset Asset, expected uint64, now time.Time) error {
-	// BUG: a stale publisher is allowed to overwrite a newer cover slot.
-	_ = expected
+	if s.Version != expected {
+		return ErrStaleVersion
+	}
 	if !asset.Eligible(s.Scene, now) {
 		return ErrUsageDenied
 	}
